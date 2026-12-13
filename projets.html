@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Projets | Vania Dominguez — BTS SIO SLAM / Cyber</title>
+  <meta name="description" content="Tous les projets de Vania Dominguez : Canal du Midi, NutriPattes, FenouaTech, Simulateur d'attaques, Atelier Cyber, RGPD et plus." />
+  <meta name="robots" content="index, follow" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="stylesheet" href="assets/css/projets.css" />
+</head>
+<body>
+
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="soft-glow" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<a class="floating-contact" href="contact.html">Me contacter</a>
+
+<div class="page">
+  <!-- Nav -->
+  <div class="topbar">
+    <a class="brand" href="index.html" aria-label="Accueil">
+      <div class="brand-logo">VD</div>
+      <div><strong>Vania Dominguez</strong><span>Projets</span></div>
+    </a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav id="main-nav" class="nav-links" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="a_propos.html">À propos</a>
+      <a href="competences.html">Compétences</a>
+      <a href="projets.html" class="active">Projets</a>
+      <a href="experiences.html">Expériences</a>
+      <a href="veille.html">Veille</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Hero -->
+  <section class="proj-hero" aria-labelledby="proj-title">
+    <div class="proj-hero-content">
+      <p class="kicker">Réalisations techniques</p>
+      <h1 id="proj-title" class="proj-title">
+        <span class="shimmer-text">Cartes de</span>
+        <span>Projets</span>
+      </h1>
+      <p class="proj-subtitle">
+        Projets SLAM, Cyber, Design et Gestion réalisés dans le cadre du BTS SIO.
+        Chaque carte se retourne pour afficher les détails et les technologies utilisées.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projets">Explorer</a>
+        <a class="btn btn-secondary" href="competences.html">Compétences</a>
+      </div>
+    </div>
+    <div class="proj-hero-visual" aria-hidden="true">
+      <div class="proj-orb"><span>∞</span></div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projets" aria-labelledby="projets-heading">
+    <div class="section-head">
+      <h2 id="projets-heading">Cartes de projets</h2>
+      <p>Survole une carte pour la retourner et découvrir les détails.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtres de projets">
+      <button class="filter-btn active" data-filter="all">Tous</button>
+      <button class="filter-btn" data-filter="slam">SLAM</button>
+      <button class="filter-btn" data-filter="cyber">Cyber</button>
+      <button class="filter-btn" data-filter="design">Design</button>
+      <button class="filter-btn" data-filter="gestion">Gestion</button>
+      <button class="filter-btn" data-filter="ia">IA / Outils</button>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid" aria-live="polite"></div>
+  </section>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Vania Dominguez</h4>
+      <p>BTS SIO SLAM / Cyber · Occitanie</p>
+      <p><a href="mailto:dbdobo@proton.me">dbdobo@proton.me</a></p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <a href="index.html">Accueil</a>
+      <a href="competences.html">Compétences</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Légal</h4>
+      <a href="privacity/mentions-legales.html">Mentions légales</a>
+      <a href="privacity/politique-confidentialite.html">Confidentialité</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Vania Dominguez — Tous droits réservés.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/projets.js" defer></script>
+</body>
+</html>

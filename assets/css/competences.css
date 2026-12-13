@@ -1,0 +1,188 @@
+/* competences.css */
+
+/* ── Hero ──────────────────────────────────────────────────── */
+.comp-hero {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 54px;
+  padding: 64px 0 56px;
+  position: relative;
+}
+.comp-hero::before {
+  content: "";
+  position: absolute;
+  width: min(660px, 86vw); height: min(660px, 86vw);
+  left: -130px; top: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(192,132,252,.15);
+  background: radial-gradient(circle at 42% 46%, rgba(139,92,246,.11), rgba(192,132,252,.05) 46%, transparent 72%);
+  box-shadow: inset 0 0 60px rgba(139,92,246,.14), 0 0 110px rgba(139,92,246,.12);
+  pointer-events: none;
+  animation: pulseRing 5s ease-in-out infinite;
+  transform: translateY(-50%);
+}
+.comp-title {
+  font-size: clamp(3.2rem, 9vw, 7rem);
+  line-height: .88;
+  letter-spacing: -.075em;
+  text-transform: uppercase;
+  font-weight: 900;
+  opacity: 0;
+  transform: translateY(34px) scale(.96);
+  animation: cinematicTitle 1s var(--ease) forwards .2s;
+}
+.shimmer-text {
+  display: block;
+  background: linear-gradient(90deg, var(--text), #f4d8ff, var(--violet2), var(--violet), #161c30, var(--text));
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 7s linear infinite;
+}
+.comp-subtitle {
+  margin-top: 22px;
+  max-width: 680px;
+  color: var(--muted);
+  line-height: 1.8;
+  opacity: 0;
+  animation: fadeUp .8s ease forwards .6s;
+}
+.comp-hero .hero-actions {
+  opacity: 0;
+  animation: fadeUp .8s ease forwards .84s;
+}
+.comp-orb {
+  width: min(280px, 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: radial-gradient(circle, rgba(139,92,246,.14), rgba(192,132,252,.07) 50%, transparent 72%);
+  border: 1px solid rgba(192,132,252,.20);
+  box-shadow: 0 0 60px rgba(139,92,246,.18), inset 0 0 40px rgba(192,132,252,.08);
+  animation: float 5s ease-in-out infinite;
+}
+.comp-orb span { font-size: 4rem; filter: drop-shadow(0 0 16px rgba(192,132,252,.6)) }
+.comp-hero-visual { justify-self: end; opacity: 0; animation: fadeUp .9s ease forwards .7s }
+
+/* ── Filters ───────────────────────────────────────────────── */
+.filters {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  margin: 28px 0 32px;
+}
+.filter-btn {
+  min-height: 40px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(16,16,21,.6);
+  color: var(--muted);
+  font-size: .82rem; font-weight: 600;
+  cursor: none;
+  transition: background var(--t), border-color var(--t), color var(--t), transform var(--t), box-shadow var(--t);
+}
+.filter-btn:hover { transform: translateY(-2px); color: var(--text) }
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--violet), #6d35d6);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 14px 34px rgba(139,92,246,.28);
+}
+
+/* ── Skill grid ─────────────────────────────────────────────── */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+  margin-bottom: 60px;
+}
+
+/* ── Flip card ──────────────────────────────────────────────── */
+.skill-card {
+  height: 260px;
+  perspective: 1000px;
+  cursor: none;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp .5s ease forwards;
+}
+.skill-card.visible { opacity: 1; transform: none }
+.skill-card.filtered-out { display: none }
+.skill-card.dimmed .skill-inner { filter: brightness(.55) }
+.skill-card.focused .skill-inner { transform: rotateY(180deg) }
+
+.skill-inner {
+  position: relative;
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .72s cubic-bezier(.18,.82,.24,1);
+}
+.skill-card:hover .skill-inner { transform: rotateY(180deg) }
+
+.face {
+  position: absolute; inset: 0;
+  border-radius: var(--r-lg);
+  border: 1px solid rgba(160,120,255,.18);
+  padding: 22px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  backface-visibility: hidden;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(16,16,21,.9), rgba(21,21,29,.68)),
+    radial-gradient(circle at top right, rgba(139,92,246,.12), transparent 38%);
+  box-shadow: var(--shadow);
+}
+.face::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--violet2), var(--violet), transparent);
+  opacity: .8;
+}
+.face.back {
+  transform: rotateY(180deg);
+  background:
+    linear-gradient(145deg, rgba(21,21,29,.95), rgba(5,5,8,.94)),
+    radial-gradient(circle at bottom left, rgba(192,132,252,.12), transparent 44%);
+}
+
+.skill-top { display: flex; align-items: center; justify-content: space-between }
+.skill-logo {
+  width: 50px; height: 50px; border-radius: 16px;
+  display: grid; place-items: center;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.08);
+  font-size: 2rem;
+}
+.skill-id { color: var(--muted); font-size: .72rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase }
+.skill-card h3 { font-size: 1.2rem; letter-spacing: -.03em; line-height: 1.1; margin: 16px 0 8px }
+.skill-card p  { color: var(--muted); font-size: .9rem; line-height: 1.58 }
+
+.back-title {
+  color: var(--violet2); font-size: .72rem; text-transform: uppercase;
+  letter-spacing: .18em; font-weight: 900; display: block; margin-bottom: 8px;
+}
+.back-text { color: #d6cfe6; line-height: 1.65; font-size: .88rem }
+
+.project-btn {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 16px; padding: 10px 14px; border-radius: 999px;
+  border: 1px solid rgba(192,132,252,.28);
+  background: rgba(139,92,246,.10);
+  color: var(--text); font-size: .78rem; font-weight: 800;
+  letter-spacing: .07em; text-transform: uppercase;
+  text-decoration: none;
+  transition: transform var(--t), border-color var(--t), background var(--t);
+}
+.project-btn:hover { transform: translateY(-2px); border-color: rgba(192,132,252,.6); background: rgba(139,92,246,.2) }
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .comp-hero { grid-template-columns: 1fr; gap: 32px }
+  .comp-hero-visual { justify-self: center }
+}
+@media (max-width: 640px) {
+  .skill-grid { grid-template-columns: 1fr 1fr }
+  .skill-card { height: 240px }
+}
+@media (max-width: 420px) {
+  .skill-grid { grid-template-columns: 1fr }
+}

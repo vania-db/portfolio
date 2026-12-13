@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Veille technologique | Vania Dominguez — BTS SIO</title>
+  <meta name="description" content="Veille technologique de Vania Dominguez : cybersécurité, développement web, IA, RGPD, outils et tendances du secteur." />
+  <meta name="robots" content="index, follow" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body>
+
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="soft-glow" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<a class="floating-contact" href="contact.html">Me contacter</a>
+
+<div class="page">
+  <!-- Nav -->
+  <div class="topbar">
+    <a class="brand" href="index.html" aria-label="Accueil">
+      <div class="brand-logo">VD</div>
+      <div><strong>Vania Dominguez</strong><span>Veille technologique</span></div>
+    </a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav id="main-nav" class="nav-links" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="a_propos.html">À propos</a>
+      <a href="competences.html">Compétences</a>
+      <a href="projets.html">Projets</a>
+      <a href="experiences.html">Expériences</a>
+      <a href="veille.html" class="active">Veille</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Hero -->
+  <div class="page-hero">
+    <p class="kicker">Veille technologique</p>
+    <h1 class="page-title">
+      <span class="shimmer-text">Suivre,</span>
+      <span>comprendre</span>
+    </h1>
+    <p class="page-intro">
+      Observer l'évolution des technologies web, des pratiques de sécurité, des outils IA
+      et des tendances numériques pour rester à jour et progresser en continu.
+    </p>
+  </div>
+
+  <!-- Méthode -->
+  <div class="page-section reveal">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Approche</p>
+        <h2>Comment je veille</h2>
+      </div>
+    </div>
+    <div class="content-grid">
+      <div class="panel">
+        <h3>📡 Sources</h3>
+        <ul>
+          <li>ANSSI — actualités cybersécurité et guides</li>
+          <li>CNIL — évolutions RGPD et recommandations</li>
+          <li>MDN Web Docs — nouvelles API et standards web</li>
+          <li>GitHub Trending — outils et projets émergents</li>
+          <li>SecNumAcadémie — formations continues</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>🔄 Fréquence</h3>
+        <p>
+          Veille hebdomadaire sur les actualités cyber et web. Synthèse mensuelle
+          des évolutions majeures. Tests réguliers de nouveaux outils sur des projets personnels.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thèmes -->
+  <div class="page-section reveal">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Domaines observés</p>
+        <h2>Thèmes de veille</h2>
+      </div>
+    </div>
+
+    <div class="content-grid cols-3">
+
+      <div class="veille-card">
+        <span class="veille-category">🌐 Développement web</span>
+        <h3>Nouvelles pratiques front-end</h3>
+        <p>
+          Évolution des frameworks JavaScript (React, Vue, Svelte), nouvelles API du navigateur,
+          performances, accessibilité et standards CSS modernes.
+        </p>
+        <div class="tags" style="margin-top:14px">
+          <span class="tag">React</span>
+          <span class="tag">CSS Container Queries</span>
+          <span class="tag">Web Components</span>
+        </div>
+      </div>
+
+      <div class="veille-card">
+        <span class="veille-category">🛡️ Cybersécurité</span>
+        <h3>Vulnérabilités &amp; protection</h3>
+        <p>
+          Suivi des CVE critiques, mises à jour de sécurité, bonnes pratiques d'authentification
+          (passkeys, MFA) et hygiène numérique en entreprise.
+        </p>
+        <div class="tags" style="margin-top:14px">
+          <span class="tag">CVE</span>
+          <span class="tag">Passkeys</span>
+          <span class="tag">Zero-Trust</span>
+        </div>
+      </div>
+
+      <div class="veille-card">
+        <span class="veille-category">🤖 Intelligence artificielle</span>
+        <h3>IA générative &amp; développement</h3>
+        <p>
+          Impact des outils IA sur le développement web (Copilot, Claude, Cursor),
+          prompting, automatisation de tâches et agents IA.
+        </p>
+        <div class="tags" style="margin-top:14px">
+          <span class="tag">LLM</span>
+          <span class="tag">Prompting</span>
+          <span class="tag">Agents IA</span>
+        </div>
+      </div>
+
+      <div class="veille-card">
+        <span class="veille-category">📄 RGPD &amp; droit</span>
+        <h3>Évolutions réglementaires</h3>
+        <p>
+          Nouvelles délibérations CNIL, sanctions, évolutions du droit des données personnelles
+          en Europe et impact sur les projets web.
+        </p>
+        <div class="tags" style="margin-top:14px">
+          <span class="tag">CNIL</span>
+          <span class="tag">ePrivacy</span>
+          <span class="tag">AI Act</span>
+        </div>
+      </div>
+
+      <div class="veille-card">
+        <span class="veille-category">🔧 Outils &amp; DevOps</span>
+        <h3>Productivité technique</h3>
+        <p>
+          Git avancé, CI/CD, déploiement statique (GitHub Pages, Netlify, Vercel),
+          conteneurs et automatisation des flux de travail.
+        </p>
+        <div class="tags" style="margin-top:14px">
+          <span class="tag">GitHub Actions</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Vercel</span>
+        </div>
+      </div>
+
+      <div class="veille-card">
+        <span class="veille-category">🧠 Informatique quantique</span>
+        <h3>Menaces post-quantiques</h3>
+        <p>
+          Impact de l'informatique quantique sur la cryptographie actuelle,
+          chiffrement post-quantique (NIST) et préparation des infrastructures.
+        </p>
+        <div class="tags" style="margin-top:14px">
+          <span class="tag">Post-quantique</span>
+          <span class="tag">NIST</span>
+          <span class="tag">Cryptographie</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Ressources -->
+  <div class="page-section reveal">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Ressources</p>
+        <h2>Sources de référence</h2>
+      </div>
+    </div>
+    <div class="content-grid cols-3">
+      <div class="panel">
+        <h3>🔐 Sécurité</h3>
+        <ul>
+          <li><a href="https://www.cert.ssi.gouv.fr" target="_blank" rel="noopener noreferrer" style="color:var(--violet2)">CERT-FR (ANSSI)</a></li>
+          <li><a href="https://www.cnil.fr/fr/actualites" target="_blank" rel="noopener noreferrer" style="color:var(--violet2)">CNIL Actualités</a></li>
+          <li><a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer" style="color:var(--violet2)">HaveIBeenPwned</a></li>
+          <li><a href="https://owasp.org" target="_blank" rel="noopener noreferrer" style="color:var(--violet2)">OWASP Top 10</a></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>🌐 Développement</h3>
+        <ul>
+          <li><a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer" style="color:var(--violet2)">MDN Web Docs</a></li>
+          <li><a href="https://web.dev" target="_blank" rel="noopener noreferrer" style="color:var(--violet2)">web.dev (Google)</a></li>
+          <li><a href="https://github.com/trending" target="_blank" rel="noopener noreferrer" style="color:var(--violet2)">GitHub Trending</a></li>
+          <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer" style="color:var(--violet2)">CSS-Tricks</a></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>🤖 IA &amp; Tech</h3>
+        <ul>
+          <li><a href="https://www.anthropic.com/news" target="_blank" rel="noopener noreferrer" style="color:var(--violet2)">Anthropic Blog</a></li>
+          <li><a href="https://openai.com/blog" target="_blank" rel="noopener noreferrer" style="color:var(--violet2)">OpenAI Blog</a></li>
+          <li><a href="https://huggingface.co/blog" target="_blank" rel="noopener noreferrer" style="color:var(--violet2)">Hugging Face</a></li>
+          <li><a href="https://vaniadominguez.wordpress.com" target="_blank" rel="noopener noreferrer" style="color:var(--violet2)">Mon blog BTS SIO</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Vania Dominguez</h4>
+      <p>BTS SIO SLAM / Cyber · Occitanie</p>
+      <p><a href="mailto:dbdobo@proton.me">dbdobo@proton.me</a></p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <a href="index.html">Accueil</a>
+      <a href="projets.html">Projets</a>
+      <a href="competences.html">Compétences</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Légal</h4>
+      <a href="privacity/mentions-legales.html">Mentions légales</a>
+      <a href="privacity/politique-confidentialite.html">Confidentialité</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Vania Dominguez — Tous droits réservés.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

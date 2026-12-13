@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Vania Dominguez | Portfolio BTS SIO SLAM / Cyber</title>
+  <meta name="description" content="Portfolio de Vania Dominguez, étudiante BTS SIO spécialité SLAM et Cybersécurité. Développeuse web junior, RGPD, projets interactifs." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vaniadominguez.github.io/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="Vania Dominguez | Portfolio BTS SIO" />
+  <meta property="og:description" content="Développeuse web junior, BTS SIO SLAM / Cyber, projets interactifs et compétences techniques." />
+  <meta property="og:url"         content="https://vaniadominguez.github.io/" />
+  <meta property="og:image"       content="assets/images/og-cover.jpg" />
+  <meta name="twitter:card"       content="summary_large_image" />
+  <meta name="theme-color"        content="#08080d" />
+
+  <!-- Security -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="stylesheet" href="assets/css/index.css" />
+</head>
+<body>
+
+<!-- Background layers -->
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="soft-glow" aria-hidden="true"></div>
+
+<!-- Custom cursor -->
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+
+<!-- Floating CTA -->
+<a class="floating-contact" href="contact.html" aria-label="Me contacter">Me contacter</a>
+
+<!-- ════════════════════════════════════════════ HERO / NAV -->
+<header>
+  <div class="page">
+    <div class="topbar" role="banner">
+      <a class="brand" href="index.html" aria-label="Accueil — Vania Dominguez">
+        <div class="brand-logo" aria-hidden="true">VD</div>
+        <div>
+          <strong>Vania Dominguez</strong>
+          <span>BTS SIO&nbsp;•&nbsp;SLAM / CYBER</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+
+      <nav id="main-nav" class="nav-links" aria-label="Navigation principale">
+        <a href="a_propos.html">À propos</a>
+        <a href="competences.html">Compétences</a>
+        <a href="projets.html">Projets</a>
+        <a href="experiences.html">Expériences</a>
+        <a href="veille.html">Veille</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="kicker">Portfolio BTS SIO • Design futuriste</p>
+        <h1 id="hero-title">
+          <span class="title-line shimmer">Vania</span>
+          <span class="title-line">Dominguez</span>
+        </h1>
+        <p class="hero-sub">
+          Étudiante en BTS SIO SLAM, passionnée de développement web, de cybersécurité et d'organisation.
+          Je conçois des solutions lisibles, élégantes et techniquement solides.
+          <br><span class="flags" aria-label="Parcours international">🇫🇷 🇪🇸 🇺🇸 🇲🇽</span>
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="projets.html">Voir les projets</a>
+          <a class="btn btn-secondary" href="competences.html">Compétences</a>
+          <a class="btn btn-secondary" href="assets/documents/CV_DBVS.pdf" target="_blank" rel="noopener noreferrer">CV PDF</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="avatar-orb">
+          <img src="assets/images/avatar/avatar.png" alt="Avatar Vania Dominguez" class="hero-avatar" width="220" height="220" loading="eager" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics bar -->
+    <div class="metrics" aria-label="Spécialités">
+      <div class="metric">
+        <span>S L A M</span>
+        <strong>Développement</strong>
+      </div>
+      <div class="metric">
+        <span>CYBER</span>
+        <strong>Sécurité</strong>
+      </div>
+      <div class="metric">
+        <span>RGPD</span>
+        <strong>Conformité</strong>
+      </div>
+      <div class="metric">
+        <span>Design</span>
+        <strong>Metal&nbsp;Tech</strong>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════════ MAIN -->
+<main>
+  <!-- ── About preview ──────────────────────────────────────── -->
+  <section class="section reveal" aria-labelledby="about-title">
+    <div class="page">
+      <div class="section-head">
+        <div>
+          <p class="kicker">À propos</p>
+          <h2 id="about-title">Parcours &amp; vision</h2>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="a_propos.html">En savoir plus →</a>
+      </div>
+      <div class="about-grid">
+        <div class="glass about-card">
+          <h3>Profil</h3>
+          <p>
+            BTS SIO SLAM / Cyber — développeuse web junior, passionnée par la création
+            d'interfaces propres, la sécurité applicative et les projets bien structurés.
+            Parcours international : France, Espagne, États-Unis, Mexique.
+          </p>
+        </div>
+        <div class="glass about-card">
+          <h3>Stack principal</h3>
+          <div class="stack-icons" aria-label="Technologies">
+            <i class="devicon-html5-plain colored" title="HTML5"></i>
+            <i class="devicon-css3-plain colored" title="CSS3"></i>
+            <i class="devicon-javascript-plain colored" title="JavaScript"></i>
+            <i class="devicon-php-plain colored" title="PHP"></i>
+            <i class="devicon-mysql-plain colored" title="MySQL"></i>
+            <i class="devicon-python-plain colored" title="Python"></i>
+            <i class="devicon-github-original" title="GitHub"></i>
+          </div>
+        </div>
+        <div class="glass about-card">
+          <h3>Langues</h3>
+          <div class="tags">
+            <span class="tag">🇫🇷 Français</span>
+            <span class="tag">🇪🇸 Espagnol</span>
+            <span class="tag">🇺🇸 Anglais</span>
+          </div>
+        </div>
+        <div class="glass stats-card">
+          <div class="stat"><strong>6+</strong><span>Projets</span></div>
+          <div class="stat"><strong>SLAM</strong><span>+&nbsp;Cyber</span></div>
+          <div class="stat"><strong>RGPD</strong><span>Certifiée</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Skills preview ─────────────────────────────────────── -->
+  <section class="section reveal" aria-labelledby="skills-title">
+    <div class="page">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Compétences</p>
+          <h2 id="skills-title">Domaines maîtrisés</h2>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="competences.html">Toutes les compétences →</a>
+      </div>
+      <div class="domains-grid">
+        <a class="domain-card glass" href="competences.html?filter=slam" aria-label="SLAM — Développement web">
+          <div class="domain-icon"><i class="devicon-javascript-plain colored"></i></div>
+          <h3>SLAM</h3>
+          <p>HTML, CSS, JS, PHP, SQL, Python, React, Bootstrap</p>
+        </a>
+        <a class="domain-card glass" href="competences.html?filter=cyber" aria-label="Cybersécurité">
+          <div class="domain-icon">🛡️</div>
+          <h3>Cybersécurité</h3>
+          <p>RGPD, ANSSI, PSSI, SSL/TLS, Réseaux, Support IT</p>
+        </a>
+        <a class="domain-card glass" href="competences.html?filter=design" aria-label="Design et UX">
+          <div class="domain-icon">✨</div>
+          <h3>Design &amp; UX</h3>
+          <p>Responsive, SEO, Tailwind, WordPress, UX/UI</p>
+        </a>
+        <a class="domain-card glass" href="competences.html?filter=gestion" aria-label="Gestion et outils">
+          <div class="domain-icon">📋</div>
+          <h3>Gestion</h3>
+          <p>Git, Scrum, Kanban, UML, Trello, Pack Office</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Projects preview ───────────────────────────────────── -->
+  <section class="section reveal" aria-labelledby="projects-title">
+    <div class="page">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Projets</p>
+          <h2 id="projects-title">Réalisations récentes</h2>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="projets.html">Tous les projets →</a>
+      </div>
+      <div class="preview-projects">
+        <article class="glass preview-card">
+          <div class="preview-tags"><span class="tag">SLAM</span><span class="tag">HTML/CSS/JS</span></div>
+          <h3>Portfolio interactif</h3>
+          <p>Site personnel responsive avec navigation fluide, design metal-tech et identité visuelle premium.</p>
+          <a class="btn btn-secondary btn-sm" href="projets.html#portfolio">Voir →</a>
+        </article>
+        <article class="glass preview-card">
+          <div class="preview-tags"><span class="tag">SLAM</span><span class="tag">PHP · MySQL</span></div>
+          <h3>Gestion de tâches</h3>
+          <p>Application CRUD — créer, organiser et suivre des tâches avec logique applicative claire.</p>
+          <a class="btn btn-secondary btn-sm" href="projets.html#gestion">Voir →</a>
+        </article>
+        <article class="glass preview-card">
+          <div class="preview-tags"><span class="tag">Cyber</span><span class="tag">RGPD</span></div>
+          <h3>Veille Cyber &amp; IA</h3>
+          <p>Site de veille technologique sur la cybersécurité, l'IA et l'informatique quantique.</p>
+          <a class="btn btn-secondary btn-sm" href="projets.html#veille">Voir →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Veille preview ─────────────────────────────────────── -->
+  <section class="section reveal" aria-labelledby="veille-title">
+    <div class="page">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Veille technologique</p>
+          <h2 id="veille-title">Suivre, tester, comprendre</h2>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="veille.html">Voir la veille →</a>
+      </div>
+      <div class="veille-grid">
+        <div class="glass veille-item">
+          <span>🌐 Web</span>
+          <p>Frameworks modernes, performance, accessibilité et nouvelles pratiques front-end.</p>
+        </div>
+        <div class="glass veille-item">
+          <span>🛡️ Cyber</span>
+          <p>Vulnérabilités, authentification, hygiène numérique et mises à jour de sécurité.</p>
+        </div>
+        <div class="glass veille-item">
+          <span>🤖 IA</span>
+          <p>Outils d'IA, prompting, automatisation et impacts sur le développement web.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact CTA ────────────────────────────────────────── -->
+  <section class="section reveal" aria-labelledby="contact-cta-title">
+    <div class="page">
+      <div class="glass contact-cta">
+        <h2 id="contact-cta-title">Entrer en contact</h2>
+        <p>Pour échanger sur mes projets, mon profil BTS SIO ou mes travaux techniques.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="contact.html">Me contacter</a>
+          <a class="btn btn-secondary" href="assets/documents/CV_DBVS.pdf" target="_blank" rel="noopener noreferrer">Télécharger le CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ════════════════════════════════════════════ FOOTER -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Vania Dominguez</h4>
+      <p>BTS SIO SLAM / Cyber</p>
+      <p>Occitanie, France</p>
+      <p><a href="mailto:dbdobo@proton.me">dbdobo@proton.me</a></p>
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/in/vania-dominguez-ew7" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">in</a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">gh</a>
+        <a href="https://vaniadominguez.wordpress.com" target="_blank" rel="noopener noreferrer" aria-label="Portfolio BTS" title="Portfolio BTS">wp</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <a href="a_propos.html">À propos</a>
+      <a href="competences.html">Compétences</a>
+      <a href="projets.html">Projets</a>
+      <a href="experiences.html">Expériences</a>
+    </div>
+    <div class="footer-col">
+      <h4>Légal</h4>
+      <a href="veille.html">Veille technologique</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacity/mentions-legales.html">Mentions légales</a>
+      <a href="privacity/politique-confidentialite.html">Confidentialité</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Vania Dominguez — Tous droits réservés.</p>
+    <p>Conçu et développé avec passion · BTS SIO SLAM / Cyber</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

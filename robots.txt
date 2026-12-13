@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Disallow: /privacity/
+
+Sitemap: https://vaniadominguez.github.io/sitemap.xml
