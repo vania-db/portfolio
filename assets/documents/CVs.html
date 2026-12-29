@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Vania Dominguez (Visuel & ATS)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #0d0917;
+      --bg-surface: #171029;
+      --bg-surface-2: #21173b;
+      --border: #2e224d;
+      --text-main: #f5f2ff;
+      --text-muted: #b4a9d4;
+      --accent: #b78bff;
+      --accent-soft: #c8b5ff;
+      --accent-ink: #120b22;
+
+      /* ATS light mode tokens */
+      --ats-bg: #ffffff;
+      --ats-text: #141418;
+      --ats-muted: #4b5563;
+      --ats-border: #d1d5db;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    /* Top switcher bar */
+    .switcher-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: rgba(13, 9, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mode-group, .lang-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .group-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      background: var(--bg-surface-2);
+    }
+
+    button.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-print {
+      background: transparent;
+      border-color: var(--accent-soft);
+      color: var(--accent-soft);
+    }
+
+    .shell {
+      max-width: 1020px;
+      margin: 28px auto 64px;
+      padding: 0 18px;
+    }
+
+    /* ================= VISUAL CV ================= */
+    .cv-visual {
+      background: linear-gradient(160deg, #1b1133 0%, #110b22 55%, #0d0917 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .visual-header {
+      display: grid;
+      grid-template-columns: 112px 1fr auto;
+      gap: 22px;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar-box {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 28px rgba(183, 139, 255, 0.25);
+      background: var(--bg-surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      color: var(--accent-soft);
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 32px;
+      letter-spacing: -0.02em;
+    }
+
+    .headline {
+      margin: 4px 0 10px;
+      color: var(--accent-soft);
+      font-weight: 500;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .badge-mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(183, 139, 255, 0.12);
+      border: 1px solid rgba(183, 139, 255, 0.35);
+      color: var(--accent-soft);
+      white-space: nowrap;
+    }
+
+    .visual-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: rgba(23, 16, 41, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .card:last-child { margin-bottom: 0; }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border-bottom: 1px solid rgba(183, 139, 255, 0.2);
+      padding-bottom: 6px;
+    }
+
+    .skill-group { margin-bottom: 12px; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-group strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--accent-soft);
+      margin-bottom: 4px;
+    }
+    .skill-group p, .card p, .card li {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .list-clean {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 7px;
+    }
+
+    .item-block { margin-bottom: 14px; }
+    .item-block:last-child { margin-bottom: 0; }
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .item-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .projects-mini {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px 14px;
+      font-size: 13px;
+    }
+
+    .projects-mini div {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(13, 9, 23, 0.55);
+      border: 1px solid rgba(183, 139, 255, 0.14);
+    }
+
+    .projects-mini span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* ================= ATS CV ================= */
+    .cv-ats {
+      background: var(--ats-bg);
+      color: var(--ats-text);
+      border-radius: 8px;
+      padding: 36px 40px;
+      border: 1px solid var(--ats-border);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .cv-ats h1 {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 24px;
+      color: var(--ats-text);
+    }
+
+    .cv-ats .ats-contact {
+      font-size: 12.5px;
+      color: var(--ats-muted);
+      margin: 6px 0 18px;
+    }
+
+    .cv-ats h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 1.5px solid var(--ats-text);
+      padding-bottom: 3px;
+      margin: 18px 0 8px;
+      color: var(--ats-text);
+    }
+
+    .cv-ats p, .cv-ats li {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ats-text);
+    }
+
+    .cv-ats ul {
+      margin: 4px 0 8px;
+      padding-left: 18px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 820px) {
+      .visual-header { grid-template-columns: 84px 1fr; }
+      .avatar-box { width: 84px; height: 84px; font-size: 22px; }
+      .badge-mono { grid-column: 1 / -1; justify-self: start; }
+      .visual-grid { grid-template-columns: 1fr; }
+      .cv-visual { padding: 20px; }
+      .cv-ats { padding: 22px; }
+    }
+
+    @media print {
+      .switcher-bar { display: none !important; }
+      body { background: #fff; }
+      .shell { margin: 0; padding: 0; max-width: none; }
+      .cv-visual {
+        box-shadow: none;
+        border-radius: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="switcher-bar">
+    <div class="mode-group">
+      <span class="group-label">Modo</span>
+      <button id="btn-visual" class="active" type="button">CV Visual</button>
+      <button id="btn-ats" type="button">CV ATS</button>
+    </div>
+
+    <div class="lang-group">
+      <span class="group-label">Idioma</span>
+      <button id="btn-lang-fr" class="active" type="button">FR</button>
+      <button id="btn-lang-en" type="button">EN</button>
+      <button id="btn-lang-es" type="button">ES</button>
+      <button id="btn-print" class="btn-print" type="button">Imprimir / PDF</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="cv-visual" class="cv-visual"></section>
+    <section id="cv-ats" class="cv-ats hidden"></section>
+  </main>
+
+  <script>
+    const AVATAR_SRC = ""; // Opcional: coloca aquí la ruta o URL de tu retrato final
+
+    const DATA = {
+      fr: {
+        badge: "BTS SIO · SLAM / CYBER",
+        name: "VANIA DOMINGUEZ",
+        headline: "BTS SIO · Option SLAM | Développement web, Cybersécurité & IA",
+        contact: [
+          "Occitanie, France",
+          "dbdobo@proton.me",
+          "linkedin.com/in/vania-dominguez-ew7",
+          "github.com/vania-db",
+          "Permis B · PSC"
+        ],
+        aboutTitle: "À propos",
+        about:
+          "En fin de formation BTS SIO (option SLAM), je suis compétente en protection des données (RGPD), continuité de service, accompagnement technique et évolution des infrastructures numériques. Autonome en environnements nationaux et internationaux.",
+        skillsTitle: "Compétences techniques",
+        skills: [
+          ["Développement & Web", "HTML / CSS / JS · PHP (POO / PDO) · SQL (MCD / MLD) · XML · Python · WordPress · Responsive · SEO · UX/UI · Git / GitHub"],
+          ["Cybersécurité & Conformité", "Supervision & Sécurité SI · Audits RGPD · PIA · PowerShell · cURL · DOM"],
+          ["Systèmes, Réseaux & Agile", "Linux / macOS / Windows · Microsoft Server · AD · DHCP / DNS · IPv4 · VLANs · Support · README · Scrum / Kanban / XP"],
+          ["IA & Automatisation", "Prompting IA · Workflows automatisés · Chatbots"]
+        ],
+        langsTitle: "Langues",
+        langs: ["Français : courant", "Anglais : courant", "Espagnol : langue maternelle"],
+        certsTitle: "Certifications",
+        certs: [
+          "SecNumacadémie (ANSSI)",
+          "Atelier RGPD — Protection des données",
+          "Explorateur cybersécurité",
+          "Cybersécurité & Hacking Éthique — Big School",
+          "Développement avec IA — Big School",
+          "IA 3 en 1 — Centeia",
+          "IA Créative — Learning Heroes",
+          "SEO pour l'IA & Google 2026 — Big School",
+          "Gestion de projet Agile / Scrum / Kanban",
+          "Premiers Secours (PSC)"
+        ],
+        expTitle: "Expériences professionnelles",
+        exp: [
+          {
+            role: "SSII Speedizycom — Stagiaire Développement Web & IA",
+            period: "Mai – Juin 2026",
+            bullets: [
+              "Structuration, création, audit et maintenance de sites web, SEO, e-commerce et e-books.",
+              "Workflows automatisés, chatbots et prompting IA."
+            ]
+          },
+          {
+            role: "AFJ — Jeune au pair",
+            period: "2023 – 2025",
+            bullets: ["Organisation, adaptation, communication et autonomie."]
+          },
+          {
+            role: "Liverpool Serdán — Caissière principale",
+            period: "2022 – 2023",
+            bullets: ["Accueil client, rigueur opérationnelle et gestion front office."]
+          },
+          {
+            role: "Camp Ton-A-Wandah (États-Unis) — Staff",
+            period: "Étés 2022 & 2023",
+            bullets: ["Logistique et communication en anglais en contexte international."]
+          }
+        ],
+        eduTitle: "Formation",
+        edu: [
+          { role: "BTS SIO — Option SLAM", period: "2025 – 2027", sub: "Lycée Paul Sabatier — Carcassonne, France" },
+          { role: "Licence en sociologie", period: "2020 – 2024", sub: "U.N.A.M. — Ciudad de México, Mexique" },
+          { role: "Lycée — 3e parcours informatique", period: "2017 – 2020", sub: "Preparatoria Emiliano Zapata — Puebla, Mexique" }
+        ],
+        projTitle: "Projets web & informatiques",
+        projects: [
+          ["Canal du Midi", "Patrimoine, HTML/CSS/JS, UI, GitHub Pages"],
+          ["Fenouatech", "Web, numérique, stack à préciser"],
+          ["NutriPattes", "SQL (MCD/MLD), PHP/PDO, HTML/CSS/JS, ergonomie"],
+          ["Projet final PHP", "PHP, BDD, architecture"],
+          ["Contenus digitaux", "Structuration, rédaction, supports numériques"],
+          ["Identité numérique", "Branding, cohérence visuelle, sécurité"],
+          ["Mouthoumet", "Audit technique, refonte web, RGPD, SEO"],
+          ["Permabook", "Développement, logique applicative"],
+          ["Simulateur de réussite BTS", "Simulation, logique métier, UI"],
+          ["Simulateur d'attaques & Atelier Cyber", "Cybersécurité, sensibilisation, analyse"],
+          ["CasPompierPHP", "PHP, planification, gestion de calendrier"],
+          ["Photo For You", "PHP POO/PDO, e-commerce, BDD"],
+          ["Sites WordPress", "WordPress, intégration, maintenance, SEO"],
+          ["Trail TVL Aubusson", "Web associatif, intégration, communication"],
+          ["HUMANOVA", "PHP, 360°, cybersécurité, IA, travail collaboratif"],
+          ["Christmas & New Year Letter", "JS/3D, multilingue, UI, GitHub Pages"],
+          ["Agenda Cultural", "Automatisation, archivage, intégration web"],
+          ["Construction d'API", "API, échanges de données, REST/JSON"]
+        ]
+      },
+
+      en: {
+        badge: "BTS SIO · SLAM / CYBER",
+        name: "VANIA DOMINGUEZ",
+        headline: "BTS SIO · SLAM Track | Web Development, Cybersecurity & AI",
+        contact: [
+          "Occitanie, France",
+          "dbdobo@proton.me",
+          "linkedin.com/in/vania-dominguez-ew7",
+          "github.com/vania-db",
+          "Driver's license · First Aid (PSC)"
+        ],
+        aboutTitle: "Profile",
+        about:
+          "Final-year BTS SIO (SLAM) student skilled in data protection (GDPR), service continuity, user support, and digital infrastructure evolution. Autonomous across national and international teams.",
+        skillsTitle: "Technical Skills",
+        skills: [
+          ["Development & Web", "HTML / CSS / JS · PHP (OOP / PDO) · SQL (MCD / MLD) · XML · Python · WordPress · Responsive · SEO · UX/UI · Git / GitHub"],
+          ["Cybersecurity & Compliance", "IS Monitoring & Security · GDPR Audits · DPIA · PowerShell · cURL · DOM"],
+          ["Systems, Networks & Agile", "Linux / macOS / Windows · Microsoft Server · AD · DHCP / DNS · IPv4 · VLANs · Support · README · Scrum / Kanban / XP"],
+          ["AI & Automation", "AI Prompting · Automated Workflows · Chatbots"]
+        ],
+        langsTitle: "Languages",
+        langs: ["French: Fluent", "English: Fluent", "Spanish: Native"],
+        certsTitle: "Certifications",
+        certs: [
+          "SecNumacadémie (ANSSI)",
+          "GDPR Workshop — Data Protection",
+          "Cybersecurity Explorer",
+          "Cybersecurity & Ethical Hacking — Big School",
+          "AI Development — Big School",
+          "AI 3-in-1 — Centeia",
+          "Creative AI — Learning Heroes",
+          "SEO for AI & Google 2026 — Big School",
+          "Agile Project Management / Scrum / Kanban",
+          "First Aid Certificate (PSC)"
+        ],
+        expTitle: "Experience",
+        exp: [
+          {
+            role: "Speedizycom — Web & AI Development Intern",
+            period: "May – Jun 2026",
+            bullets: [
+              "Website structuring, creation, audit & maintenance, SEO, e-commerce, and e-books.",
+              "Automated workflows, chatbots, and AI prompting."
+            ]
+          },
+          {
+            role: "AFJ — Au Pair",
+            period: "2023 – 2025",
+            bullets: ["Organization, adaptability, communication, and autonomy."]
+          },
+          {
+            role: "Liverpool Serdán — Head Cashier",
+            period: "2022 – 2023",
+            bullets: ["Customer service, operational rigor, and front-office management."]
+          },
+          {
+            role: "Camp Ton-A-Wandah (USA) — Staff",
+            period: "Summers 2022 & 2023",
+            bullets: ["Logistics and English communication in an international setting."]
+          }
+        ],
+        eduTitle: "Education",
+        edu: [
+          { role: "BTS SIO — SLAM Option", period: "2025 – 2027", sub: "Lycée Paul Sabatier — Carcassonne, France" },
+          { role: "B.A. in Sociology", period: "2020 – 2024", sub: "U.N.A.M. — Mexico City, Mexico" },
+          { role: "High School — IT Track", period: "2017 – 2020", sub: "Preparatoria Emiliano Zapata — Puebla, Mexico" }
+        ],
+        projTitle: "Web & IT Projects",
+        projects: [
+          ["Canal du Midi", "Heritage, HTML/CSS/JS, UI, GitHub Pages"],
+          ["Fenouatech", "Web, digital, stack TBD"],
+          ["NutriPattes", "SQL (MCD/MLD), PHP/PDO, HTML/CSS/JS, ergonomics"],
+          ["Final PHP Project", "PHP, database, architecture"],
+          ["Digital Content", "Structuring, copywriting, digital assets"],
+          ["Digital Identity", "Branding, visual consistency, security"],
+          ["Mouthoumet", "Technical audit, redesign, GDPR, SEO"],
+          ["Permabook", "Development, app logic"],
+          ["BTS Success Simulator", "Simulation, business logic, UI"],
+          ["Attack Simulator & Cyber Workshop", "Cybersecurity, awareness, analysis"],
+          ["CasPompierPHP", "PHP, scheduling, calendar management"],
+          ["Photo For You", "PHP OOP/PDO, e-commerce, database"],
+          ["WordPress Sites", "WordPress, integration, maintenance, SEO"],
+          ["Trail TVL Aubusson", "Nonprofit web, integration, comms"],
+          ["HUMANOVA", "PHP, 360°, cybersecurity, AI, teamwork"],
+          ["Christmas & New Year Letter", "JS/3D, multilingual, UI, GitHub Pages"],
+          ["Agenda Cultural", "Automation, archiving, web integration"],
+          ["API Construction", "APIs, data exchange, REST/JSON"]
+        ]
+      },
+
+      es: {
+        badge: "BTS SIO · SLAM / CYBER",
+        name: "VANIA DOMINGUEZ",
+        headline: "BTS SIO · Opción SLAM | Desarrollo web, Ciberseguridad e IA",
+        contact: [
+          "Occitania, Francia",
+          "dbdobo@proton.me",
+          "linkedin.com/in/vania-dominguez-ew7",
+          "github.com/vania-db",
+          "Permiso B · Primeros auxilios (PSC)"
+        ],
+        aboutTitle: "Perfil",
+        about:
+          "En tramo final de BTS SIO (SLAM), con competencias en protección de datos (RGPD), continuidad de servicio, soporte técnico y evolución de infraestructuras digitales. Autónoma en entornos nacionales e internacionales.",
+        skillsTitle: "Competencias técnicas",
+        skills: [
+          ["Desarrollo y Web", "HTML / CSS / JS · PHP (POO / PDO) · SQL (MCD / MLD) · XML · Python · WordPress · Responsive · SEO · UX/UI · Git / GitHub"],
+          ["Ciberseguridad y Normativa", "Supervisión y Seguridad SI · Auditorías RGPD · PIA · PowerShell · cURL · DOM"],
+          ["Sistemas, Redes y Agile", "Linux / macOS / Windows · Microsoft Server · AD · DHCP / DNS · IPv4 · VLANs · Soporte · README · Scrum / Kanban / XP"],
+          ["IA y Automatización", "Prompting IA · Workflows automatizados · Chatbots"]
+        ],
+        langsTitle: "Idiomas",
+        langs: ["Francés: fluido", "Inglés: fluido", "Español: nativo"],
+        certsTitle: "Certificaciones",
+        certs: [
+          "SecNumacadémie (ANSSI)",
+          "Taller RGPD — Protección de datos",
+          "Explorador ciberseguridad",
+          "Ciberseguridad y Hacking Ético — Big School",
+          "Desarrollo con IA — Big School",
+          "IA 3 en 1 — Centeia",
+          "IA Creativa — Learning Heroes",
+          "SEO para IA y Google 2026 — Big School",
+          "Gestión de proyectos Agile / Scrum / Kanban",
+          "Primeros Auxilios (PSC)"
+        ],
+        expTitle: "Experiencia profesional",
+        exp: [
+          {
+            role: "SSII Speedizycom — Prácticas Desarrollo Web e IA",
+            period: "May – Jun 2026",
+            bullets: [
+              "Estructuración, creación, auditoría y mantenimiento web, SEO, e-commerce y e-books.",
+              "Workflows automatizados, chatbots y prompting IA."
+            ]
+          },
+          {
+            role: "AFJ — Au pair",
+            period: "2023 – 2025",
+            bullets: ["Organización, adaptación, comunicación y autonomía."]
+          },
+          {
+            role: "Liverpool Serdán — Cajera principal",
+            period: "2022 – 2023",
+            bullets: ["Atención al cliente, rigor operativo y gestión front office."]
+          },
+          {
+            role: "Camp Ton-A-Wandah (EE. UU.) — Staff",
+            period: "Veranos 2022 y 2023",
+            bullets: ["Logística y comunicación en inglés en entorno internacional."]
+          }
+        ],
+        eduTitle: "Formación",
+        edu: [
+          { role: "BTS SIO — Opción SLAM", period: "2025 – 2027", sub: "Lycée Paul Sabatier — Carcassonne, Francia" },
+          { role: "Grado en Sociología", period: "2020 – 2024", sub: "U.N.A.M. — Ciudad de México, México" },
+          { role: "Bachillerato — Área Informática", period: "2017 – 2020", sub: "Preparatoria Emiliano Zapata — Puebla, México" }
+        ],
+        projTitle: "Proyectos web e informáticos",
+        projects: [
+          ["Canal du Midi", "Patrimonio, HTML/CSS/JS, UI, GitHub Pages"],
+          ["Fenouatech", "Web, digital, stack por definir"],
+          ["NutriPattes", "SQL (MCD/MLD), PHP/PDO, HTML/CSS/JS, ergonomía"],
+          ["Proyecto final PHP", "PHP, BD, arquitectura"],
+          ["Contenidos digitales", "Estructuración, redacción, soportes digitales"],
+          ["Identidad digital", "Branding, coherencia visual, seguridad"],
+          ["Mouthoumet", "Auditoría técnica, rediseño, RGPD, SEO"],
+          ["Permabook", "Desarrollo, lógica aplicativa"],
+          ["Simulador éxito BTS", "Simulación, lógica de negocio, UI"],
+          ["Simulador ataques y Taller Cyber", "Ciberseguridad, concienciación, análisis"],
+          ["CasPompierPHP", "PHP, planificación, gestión de calendario"],
+          ["Photo For You", "PHP POO/PDO, e-commerce, BD"],
+          ["Sitios WordPress", "WordPress, integración, mantenimiento, SEO"],
+          ["Trail TVL Aubusson", "Web asociativa, integración, comunicación"],
+          ["HUMANOVA", "PHP, 360°, ciberseguridad, IA, colaboración"],
+          ["Christmas & New Year Letter", "JS/3D, multiidioma, UI, GitHub Pages"],
+          ["Agenda Cultural", "Automatización, archivado, integración web"],
+          ["Construcción de API", "APIs, intercambio de datos, REST/JSON"]
+        ]
+      }
+    };
+
+    let state = { mode: "visual", lang: "fr" };
+
+    function renderVisual(d) {
+      const avatarHtml = AVATAR_SRC
+        ? `<img src="${AVATAR_SRC}" alt="Avatar Vania Dominguez" />`
+        : `VD`;
+
+      document.getElementById("cv-visual").innerHTML = `
+        <div class="visual-header">
+          <div class="avatar-box">${avatarHtml}</div>
+          <div>
+            <h1>${d.name}</h1>
+            <div class="headline">${d.headline}</div>
+            <div class="meta-row">${d.contact.map(c => `<span>${c}</span>`).join("")}</div>
+          </div>
+          <div class="badge-mono">${d.badge}</div>
+        </div>
+
+        <div class="visual-grid">
+          <div>
+            <div class="card">
+              <h2>${d.aboutTitle}</h2>
+              <p>${d.about}</p>
+            </div>
+            <div class="card">
+              <h2>${d.skillsTitle}</h2>
+              ${d.skills.map(([k, v]) => `
+                <div class="skill-group"><strong>${k}</strong><p>${v}</p></div>
+              `).join("")}
+            </div>
+            <div class="card">
+              <h2>${d.langsTitle}</h2>
+              <ul class="list-clean">${d.langs.map(l => `<li>${l}</li>`).join("")}</ul>
+            </div>
+            <div class="card">
+              <h2>${d.certsTitle}</h2>
+              <ul class="list-clean">${d.certs.map(c => `<li>${c}</li>`).join("")}</ul>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <h2>${d.expTitle}</h2>
+              ${d.exp.map(e => `
+                <div class="item-block">
+                  <div class="item-head"><span>${e.role}</span><span>${e.period}</span></div>
+                  <ul class="list-clean">${e.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="card">
+              <h2>${d.eduTitle}</h2>
+              ${d.edu.map(ed => `
+                <div class="item-block">
+                  <div class="item-head"><span>${ed.role}</span><span>${ed.period}</span></div>
+                  <div class="item-sub">${ed.sub}</div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="card">
+              <h2>${d.projTitle}</h2>
+              <div class="projects-mini">
+                ${d.projects.map(([n, kw]) => `<div><strong>${n}</strong><span>${kw}</span></div>`).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderATS(d) {
+      document.getElementById("cv-ats").innerHTML = `
+        <h1>${d.name}</h1>
+        <div class="ats-contact">${d.headline} | ${d.contact.join(" | ")}</div>
+
+        <h2>${d.aboutTitle}</h2>
+        <p>${d.about}</p>
+
+        <h2>${d.skillsTitle}</h2>
+        <ul>${d.skills.map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join("")}</ul>
+
+        <h2>${d.expTitle}</h2>
+        ${d.exp.map(e => `
+          <p><strong>${e.role}</strong> (${e.period})</p>
+          <ul>${e.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+        `).join("")}
+
+        <h2>${d.eduTitle}</h2>
+        <ul>${d.edu.map(ed => `<li><strong>${ed.role}</strong> — ${ed.sub} (${ed.period})</li>`).join("")}</ul>
+
+        <h2>${d.projTitle}</h2>
+        <ul>${d.projects.map(([n, kw]) => `<li><strong>${n}:</strong> ${kw}</li>`).join("")}</ul>
+
+        <h2>${d.langsTitle}</h2>
+        <p>${d.langs.join(" · ")}</p>
+
+        <h2>${d.certsTitle}</h2>
+        <p>${d.certs.join(" · ")}</p>
+      `;
+    }
+
+    function updateUI() {
+      document.documentElement.lang = state.lang;
+      document.getElementById("cv-visual").classList.toggle("hidden", state.mode !== "visual");
+      document.getElementById("cv-ats").classList.toggle("hidden", state.mode !== "ats");
+
+      document.getElementById("btn-visual").classList.toggle("active", state.mode === "visual");
+      document.getElementById("btn-ats").classList.toggle("active", state.mode === "ats");
+
+      ["fr", "en", "es"].forEach(l => {
+        document.getElementById(`btn-lang-${l}`).classList.toggle("active", state.lang === l);
+      });
+
+      const d = DATA[state.lang];
+      renderVisual(d);
+      renderATS(d);
+    }
+
+    document.getElementById("btn-visual").addEventListener("click", () => { state.mode = "visual"; updateUI(); });
+    document.getElementById("btn-ats").addEventListener("click", () => { state.mode = "ats"; updateUI(); });
+    document.getElementById("btn-lang-fr").addEventListener("click", () => { state.lang = "fr"; updateUI(); });
+    document.getElementById("btn-lang-en").addEventListener("click", () => { state.lang = "en"; updateUI(); });
+    document.getElementById("btn-lang-es").addEventListener("click", () => { state.lang = "es"; updateUI(); });
+    document.getElementById("btn-print").addEventListener("click", () => window.print());
+
+    updateUI();
+  </script>
+</body>
+</html>
